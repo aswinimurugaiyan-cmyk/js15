@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker</title>
+  <style>
+    body { font-family: Arial; background: #f5f5ff; padding: 20px; }
+    h2 { text-align: center; color: #4f46e5; }
+    form { background: #fff; padding: 20px; border-radius: 10px; max-width: 600px; margin: auto; }
+    input, select, textarea { width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+    .btn { background: #4f46e5; color: #fff; padding: 8px 12px; border: none; border-radius: 6px; cursor: pointer; }
+    .expense-list { margin-top: 20px; max-width: 600px; margin: 20px auto; }
+    .expense-item { background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 10px; box-shadow: 0 0 4px #ddd; display: flex; justify-content: space-between; align-items: center; }
+    .expense-info { flex: 1; }
+    .actions button { margin-left: 5px; padding: 5px 8px; border: none; border-radius: 4px; cursor: pointer; }
+    .edit-btn { background: #3b82f6; color: white; }
+    .delete-btn { background: crimson; color: white; }
+    .inline-edit { border: 1px dashed #aaa; padding: 4px; border-radius: 6px; }
+    .total { text-align: center; font-weight: bold; font-size: 1.2em; color: green; margin-top: 10px; }
+    .filter { max-width: 600px; margin: 10px auto; display: flex; gap: 10px; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <h2>💰 Personal Finance Tracker</h2>
+
+  <form id="expenseForm">
+    <label>Amount (₹):</label>
+    <input type="number" id="amount" placeholder="Enter amount" required>
+
+    <label>Category:</label>
+    <select id="category" required>
+      <option value="">Select category</option>
+      <option value="Food">Food</option>
+      <option value="Travel">Travel</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Bills">Bills</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="date" required>
+
+    <label>Notes (optional):</label>
+    <input type="text" id="notes" placeholder="Add notes">
+
+    <button type="submit" class="btn">Add Expense</button>
+  </form>
+
+  <div class="filter">
+    <label>Filter by category:</label>
+    <select id="filterCategory">
+      <option value="All">All</option>
+      <option value="Food">Food</option>
+      <option value="Travel">Travel</option>
+      <option value="Shopping">Shopping</option>
+      <option value="Bills">Bills</option>
+      <option value="Others">Others</option>
+    </select>
+  </div>
+
+  <div class="total" id="totalExpenses">Total: ₹0</div>
+  <div class="expense-list" id="expenseList"></div>
+
+  <script src="finance.js"></script>
+</body>
+</html>
